@@ -38,7 +38,10 @@ const envSchema = z.object({
   MAX_EVENT_BYTES: z.coerce.number().int().min(1_024).max(5_242_880).default(262_144),
 });
 
-export type Config = ReturnType<typeof loadConfig>;
+export type Config = z.infer<typeof envSchema> & {
+  isTest: boolean;
+  isProduction: boolean;
+};
 
 export class ConfigError extends Error {
   override name = 'ConfigError';
