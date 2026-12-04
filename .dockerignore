@@ -1,0 +1,13 @@
+node_modules
+dist
+coverage
+data
+.git
+.github
+*.db
+*.db-wal
+*.db-shm
+.env
+.DS_Store
+test
+bench

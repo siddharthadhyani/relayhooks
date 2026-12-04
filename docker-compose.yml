@@ -1,0 +1,20 @@
+services:
+  relayhooks:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      LOG_LEVEL: info
+      # Leave API_KEY empty for local development; set it in .env to require auth.
+      API_KEY: ${API_KEY:-}
+      MAX_ATTEMPTS: 5
+    volumes:
+      - relayhooks-data:/data
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/healthz"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+
+volumes:
+  relayhooks-data:
