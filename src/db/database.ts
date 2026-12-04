@@ -7,11 +7,20 @@
  * pool without lock errors.
  */
 import { mkdirSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import { dirname } from 'node:path';
-import { DatabaseSync } from 'node:sqlite';
+import type { DatabaseSync as SqliteDatabase } from 'node:sqlite';
 import { MIGRATIONS } from './migrations.js';
 
-export type Database = DatabaseSync;
+// Loaded through `createRequire` rather than a static import: Vite's resolver
+// predates the `node:sqlite` builtin and cannot bundle it, so static imports
+// break the test runner.
+const require = createRequire(import.meta.url);
+const { DatabaseSync } = require('node:sqlite') as {
+  DatabaseSync: new (path: string) => SqliteDatabase;
+};
+
+export type Database = SqliteDatabase;
 
 export interface OpenDatabaseOptions {
   /** `:memory:` is used by tests. */
