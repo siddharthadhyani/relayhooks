@@ -212,3 +212,4 @@ examples/     signature-verifying receiver
 ## License
 
 MIT © Siddharth Adhyani
+Commit number 1 - automated addition
